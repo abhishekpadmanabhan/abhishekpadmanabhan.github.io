@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SwaraKram Pro checkout</title>
+<style>body{margin:10vh auto;padding:1.5rem;max-width:36rem;font:18px/1.6 system-ui}</style>
+<main><h1>SwaraKram Pro</h1><p id="state">Return to the activation tab after you pay. Keep it open to collect your code.</p>
+<a href="/">Terms, privacy, refunds and support</a></main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+const params=new URLSearchParams(location.search)
+const msg=document.getElementById('state')
+if(location.origin==='https://abhishekpadmanabhan.github.io' && params.size===1 &&
+   /^txn_[a-z0-9]{26}$/.test(params.get('_ptxn')) && window.Paddle){
+  Paddle.Initialize({token:'live_b0a0746d69d2f83af250ae2f8f9',eventCallback(event){
+    if(event.name==='checkout.completed')msg.textContent='Return to your activation tab. Keep it open until your code appears.'
+  }})
+}else msg.textContent='Open checkout from the SwaraKram activation page.'
+</script></html>
